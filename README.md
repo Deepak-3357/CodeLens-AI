@@ -4,6 +4,10 @@
 
 CodeLens AI is an AI-assisted code analysis platform designed to analyze, validate, generate, and compare code across Mini Python, Mini C, and Mini C++.
 
+## Live Demo
+
+🚀 **Try CodeLens AI:** [Open Live Application](https://code-lens-ai-phi.vercel.app/)
+
 ## Application Preview
 
 The following screenshot provides a preview of the CodeLens AI dashboard and its user interface.
