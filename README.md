@@ -1,282 +1,139 @@
 # CodeLens AI
-### AI-Assisted Multilingual Code Analysis and Comparison System Using Automata Theory
 
-CodeLens AI is an interactive, AI-assisted web application designed to analyse, validate, and compare source code written in **Mini Python, Mini C, and Mini C++**.
+**AI-Assisted Multilingual Code Analysis and Comparison System Using Automata Theory**
 
-The platform combines concepts from **Automata Theory, Compiler Design, and Artificial Intelligence** to help users understand how programming languages process source code.
+CodeLens AI is an AI-assisted code analysis platform designed to analyze, validate, generate, and compare code across Mini Python, Mini C, and Mini C++.
 
-It performs lexical analysis, syntax analysis, token generation, parse tree and Abstract Syntax Tree (AST) generation. It also integrates Groq AI to generate alternative code implementations and provides independent validation and comparison of original and AI-generated code.
+## Application Preview
 
----
+The following screenshot provides a preview of the CodeLens AI dashboard and its user interface.
 
-## 🚀 Key Features
+\<p align="center">   \<img src="dashboard.png" alt="CodeLens AI Dashboard" width="100%"> \</p>
 
-- **Multilingual Code Analysis:** Supports Mini Python, Mini C, and Mini C++.
-- **Lexical Analysis:** Identifies keywords, identifiers, operators, constants, and symbols.
-- **Token Generation:** Converts source code into classified tokens.
-- **Syntax Analysis:** Validates source code against the supported grammar.
-- **Parse Tree Generation:** Represents the grammatical structure of source code.
-- **Abstract Syntax Tree (AST):** Provides a simplified representation of program structure.
-- **AI Code Generation:** Uses Groq AI to generate alternative code implementations.
-- **Independent Code Validation:** Analyses original and AI-generated code separately.
-- **Code Comparison:** Compares token streams, syntax structures, and diagnostic information.
-- **Execution Output Comparison:** Available for supported execution paths.
-- **Interactive Interface:** Provides a unified environment for code analysis and comparison.
+\<p align="center">
+&#x20; \<em>CodeLens AI – Application Dashboard\</em>
+\</p>
 
----
+## Overview
 
-## 🏗️ System Architecture
+CodeLens AI combines compiler design concepts, automata theory, and AI-assisted code generation to provide an educational environment for multilingual code analysis and comparison.
 
-The application follows a frontend-backend architecture.
+## Key Features
 
-```text
-                 USER
-                   |
-                   v
-       React + TypeScript + Vite
-             (Frontend)
-                   |
-                   v
-             FastAPI Backend
-                   |
-          +--------+--------+
-          |        |        |
-          v        v        v
-       Mini      Mini     Mini
-      Python       C       C++
-      Analyzer  Analyzer  Analyzer
-          |        |        |
-          +--------+--------+
-                   |
-                   v
-          Analysis Results
-       Tokens | Parse Tree | AST
-                   |
-                   v
-              Groq AI
-        Alternative Generation
-                   |
-                   v
-        Independent Validation
-                   |
-                   v
-          Code Comparison
-                   |
-                   v
-            Final Results
-```
+- Lexical analysis and tokenization.
+- Syntax analysis using supported grammar rules.
+- Parse tree and AST generation where supported.
+- AI-powered alternative code generation using Groq API.
+- Independent validation of original and generated code.
+- Comparison of token streams, syntax structures, and diagnostic messages.
+- Execution output comparison where supported.
 
----
+## Supported Languages
 
-## 🧠 Modules
+- Mini Python
+- Mini C
+- Mini C++
 
-### Module 1: Automata-Based Multilingual Lexical and Syntax Analysis
+**Note:** These are educational language subsets, not complete implementations of the respective programming language standards. The Mini C++ interpreter uses a restricted AST-driven execution approach and is not a native C++ compiler.
 
-This module analyses source code using compiler front-end concepts.
+## Technology Stack
 
-**Workflow:**
+| Component       | Technology                  |
+| --------------- | --------------------------- |
+| Frontend        | React, TypeScript, Vite     |
+| Backend         | Python, FastAPI, Pydantic   |
+| AI Integration  | Groq API                    |
+| Code Analysis   | Lexical and Syntax Analysis |
+| Version Control | Git and GitHub              |
 
-1. Accept source code from the user.
-2. Perform lexical analysis.
-3. Identify and classify tokens.
-4. Perform syntax analysis using supported grammar rules.
-5. Generate parse trees.
-6. Generate Abstract Syntax Trees.
-7. Display analysis results and diagnostics.
+## System Architecture
 
-**Concepts Used:**
-- Finite Automata
-- Regular Expressions
-- Context-Free Grammars
-- Lexical Analysis
-- Syntax Analysis
-- Parsing
+React frontend communicates with the FastAPI backend, which coordinates the language analyzers, AI code generation, and supported execution and comparison processes.
 
-### Module 2: AI-Assisted Code Generation, Validation and Comparison
+## Project Modules
 
-This module integrates artificial intelligence into the code analysis workflow.
+### Module 1 – Automata-Based Multilingual Lexical and Syntax Analysis
 
-**Workflow:**
+Analyzes source code using lexical analysis and grammar-based syntax validation, generating tokens and syntax structures where supported.
 
-1. Accept the original source code.
-2. Send a generation request to Groq AI.
-3. Generate an alternative implementation.
-4. Display the generated code separately.
-5. Independently validate both versions.
-6. Compare available tokens, syntax structures, and diagnostics.
-7. Present the comparison results.
+### Module 2 – AI-Assisted Code Generation, Validation and Comparison
 
----
+Uses Groq AI to generate alternative code and independently analyzes both versions to compare their structures, diagnostics, and supported execution outputs.
 
-## 🛠️ Technology Stack
+## Installation and Setup
 
-| Component | Technology |
-|---|---|
-| Frontend | React |
-| Frontend Language | TypeScript |
-| Frontend Build Tool | Vite |
-| Backend | Python |
-| Backend Framework | FastAPI |
-| Data Validation | Pydantic |
-| AI Integration | Groq API |
-| Analysis | Custom Lexers and Parsers |
-
----
-
-## 📂 Supported Languages
-
-| Language | Analysis | Execution |
-|---|---|---|
-| Mini Python | Lexical and Syntax Analysis | Supported execution path |
-| Mini C | Lexical and Syntax Analysis | Supported execution path |
-| Mini C++ | Lexical and Syntax Analysis | Restricted AST-based educational interpreter |
-
-**Note:** CodeLens AI supports educational subsets of these languages, not their complete language specifications. The Mini C++ interpreter is not a native C++ compiler.
-
----
-
-## ⚙️ Installation and Setup
-
-### Prerequisites
-
-- Python 3.10 or later
-- Node.js and npm
-- Git
-- Groq API key for AI-assisted generation
-
-### 1. Clone the Repository
+Clone the repository:
 
 ```bash
-git clone <YOUR_REPOSITORY_URL>
+git clone YOUR_REPOSITORY_URL
 cd CodeLens-AI
 ```
 
-### 2. Backend Setup
+Install backend dependencies:
 
 ```bash
 cd backend
-
-python -m venv venv
-```
-
-Activate the virtual environment.
-
-**Windows:**
-
-```bash
-venv\Scripts\activate
-```
-
-Install the project dependencies:
-
-```bash
 pip install -r requirements.txt
 ```
 
-Configure the environment variables according to the project's `.env.example` file, including the Groq API key.
-
-Start the backend using the project's FastAPI entry point. For example, if the application entry point is `main.py`:
+Start the backend:
 
 ```bash
 uvicorn main:app --reload
 ```
 
-### 3. Frontend Setup
-
-Open another terminal:
+Install frontend dependencies in another terminal:
 
 ```bash
 cd frontend
-
 npm install
-
 npm run dev
 ```
 
-Open the local URL displayed by Vite in your browser.
+Configure the required Groq API credentials using the environment variables specified by the project.
 
-**Note:** Update the directory names and backend entry-point command if your repository uses a different structure.
+*Adjust directory names and startup commands if your repository uses a different structure.*
 
----
+## Project Objectives
 
-## 🔍 How It Works
+- Apply automata theory concepts to lexical analysis.
+- Implement grammar-based syntax validation.
+- Explore AI-assisted code generation.
+- Compare original and AI-generated code.
+- Provide an educational platform for understanding compiler design concepts.
 
-1. Select a supported programming language.
-2. Enter your source code in the editor.
-3. Run the code analysis.
-4. View tokens, syntax diagnostics, parse tree, and AST where supported.
-5. Request an alternative implementation using AI.
-6. Validate the original and generated code independently.
-7. Compare their analysis results.
+## Sustainable Development Goals
 
----
+- **SDG 4 – Quality Education:** Supports practical learning of programming and compiler design.
+- **SDG 9 – Industry, Innovation and Infrastructure:** Explores AI-assisted software development and code analysis.
 
-## 🎯 Project Objectives
+## Future Enhancements
 
-- Apply Automata Theory concepts to practical code analysis.
-- Demonstrate lexical and syntax analysis.
-- Visualise program structure using parse trees and ASTs.
-- Integrate AI-assisted code generation.
-- Independently validate and compare alternative implementations.
-- Provide an interactive learning platform for Compiler Design concepts.
+- Expand supported language constructs.
+- Improve semantic and diagnostic analysis.
+- Add more comprehensive code comparison.
+- Introduce additional test cases and execution environments.
+- Improve visualization of parse trees and AST structures.
 
----
+## Limitations
 
-## 🌍 Sustainable Development Goals
+- The analyzers support defined educational language subsets.
+- AI-generated code may contain errors and requires independent validation.
+- Successful lexical or syntax analysis does not guarantee runtime correctness or semantic equivalence.
+- Execution support differs between language implementations.
 
-**SDG 4 – Quality Education**
+## Team
 
-Supports interactive and practical learning of programming, Automata Theory, and Compiler Design.
+| Member      | Role                        |
+| ----------- | --------------------------- |
+| Deepak R    | Development and Integration |
+| Jayaprakash | Development and Testing     |
 
-**SDG 9 – Industry, Innovation and Infrastructure**
+## Institution
 
-Promotes technological innovation through AI-assisted multilingual code analysis.
-
----
-
-## 🔮 Future Enhancements
-
-- Support for additional programming languages.
-- Improved interactive automata visualisation.
-- Expanded grammar and semantic analysis.
-- Advanced code-quality and complexity analysis.
-- Automated test-case generation.
-- Enhanced AI-assisted debugging and explanation.
-- Improved deployment and scalability.
+**SIMATS Engineering**
+Saveetha Institute of Medical and Technical Sciences, Chennai, India.
 
 ---
 
-## ⚠️ Limitations
-
-- Analysis is limited to the implemented language subsets.
-- AI-generated code is not guaranteed to be correct.
-- Syntax validation does not prove semantic equivalence.
-- Execution capabilities differ between supported languages.
-- Mini C++ uses a restricted educational interpreter rather than a complete native compiler.
-
----
-
-## 👨‍💻 Project Team
-
-**Project:** CodeLens AI
-
-**Title:** AI-Assisted Multilingual Code Analysis and Comparison System Using Automata Theory
-
-**Department:** Computer Science and Engineering
-
-**Institution:** SIMATS Engineering, Saveetha Institute of Medical and Technical Sciences
-
-| Team Member | Register Number |
-|---|---|
-| Deepak R | 192511008 |
-| Jayaprakash | 192311057 |
-
----
-
-## 📄 License
-
-This project is developed as an academic capstone project. Add an appropriate open-source license if you intend to distribute or reuse the source code publicly.
-
----
-
-**CodeLens AI – Making Code Analysis Smarter, Simpler and More Interactive.**
+*CodeLens AI – Making Code Analysis and Comparison More Understandable Through Automata Theory and Artificial Intelligence.*
