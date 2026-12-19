@@ -8,11 +8,13 @@ CodeLens AI is an AI-assisted code analysis platform designed to analyze, valida
 
 The following screenshot provides a preview of the CodeLens AI dashboard and its user interface.
 
-\<p align="center">   \<img src="dashboard.png" alt="CodeLens AI Dashboard" width="100%"> \</p>
+<p align="center">
+  <img src="./dashboard.png" alt="CodeLens AI Dashboard" width="100%">
+</p>
 
-\<p align="center">
-&#x20; \<em>CodeLens AI – Application Dashboard\</em>
-\</p>
+<p align="center">
+  <em>CodeLens AI – Application Dashboard</em>
+</p>
 
 ## Overview
 
